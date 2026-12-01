@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Mobile Gallery | Smartphones & Electronics</title>
+<meta name="description" content="Explore smartphones, laptops, smartwatches and mobile accessories at The Mobile Gallery, Gurugram.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:#07152b;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-size:23px;font-weight:bold;color:#43d9ff}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{min-height:530px;background:linear-gradient(90deg,#07152bed,#07152b55),url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1600') center/cover;display:flex;align-items:center;padding:8%;color:white}
+.hero div{max-width:620px}
+.hero h1{font-size:52px;margin-bottom:20px}
+.hero p{font-size:18px;line-height:1.7;margin-bottom:25px}
+.btn{display:inline-block;background:#18c7f0;color:#07152b;padding:14px 24px;text-decoration:none;border-radius:6px;font-weight:bold}
+section{padding:65px 6%}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{font-size:32px;margin-bottom:10px}
+.heading p{color:#718096}
+.search{display:block;width:100%;max-width:600px;margin:0 auto 25px;padding:15px;border:1px solid #ddd;border-radius:8px;font-size:16px}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:30px}
+.filters button{padding:10px 17px;border:1px solid #13bce7;border-radius:25px;background:white;cursor:pointer}
+.filters button.active,.filters button:hover{background:#13bce7;color:#07152b}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 18px #00000010;transition:.25s}
+.card:hover{transform:translateY(-5px)}
+.card img{width:100%;height:190px;object-fit:cover}
+.card-content{padding:15px}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{color:#718096;font-size:13px;line-height:1.5}
+.enquire{display:inline-block;margin-top:13px;background:#07152b;color:white;text-decoration:none;padding:10px 13px;border-radius:5px;font-size:13px}
+.offer{background:#07152b;color:white;text-align:center}
+.offer h2{font-size:32px;color:#43d9ff;margin-bottom:15px}
+.offer p{line-height:1.8}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service{background:white;padding:25px;border-radius:10px;text-align:center;box-shadow:0 4px 15px #0000000d}
+.service h3{margin:12px}
+.contact{background:#0a1930;color:white;text-align:center}
+.contact h2{font-size:32px;color:#43d9ff;margin-bottom:18px}
+.contact p{margin:15px}
+footer{background:#050d1b;color:#b5c2d3;text-align:center;padding:25px;line-height:1.8}
+.empty{text-align:center;display:none;padding:25px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+nav{display:none}
+.hero{min-height:420px;padding:55px 7%}
+.hero h1{font-size:38px}
+.grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.card img{height:150px}
+.card-content{padding:11px}
+.card h3{font-size:15px}
+.services{grid-template-columns:1fr}
+section{padding:50px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">THE MOBILE GALLERY</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div>
+<h1>Everything Tech. All in One Place.</h1>
+<p>Explore smartphones, laptops, tablets, smartwatches, headphones and all your favourite tech accessories.</p>
+<a href="#products" class="btn">Explore Products</a>
+</div>
+</div>
+
+<section id="products">
+<div class="heading">
+<h2>Explore Our Products</h2>
+<p>Find your favourite technology and gadgets</p>
+</div>
+
+<input class="search" id="search" placeholder="Search mobiles, laptops, watches..." oninput="filterProducts()">
+
+<div class="filters">
+<button class="active" onclick="setCategory('all',this)">All Products</button>
+<button onclick="setCategory('mobile',this)">Smartphones</button>
+<button onclick="setCategory('laptop',this)">Laptops</button>
+<button onclick="setCategory('tablet',this)">Tablets</button>
+<button onclick="setCategory('watch',this)">Smart Watches</button>
+<button onclick="setCategory('audio',this)">Audio</button>
+<button onclick="setCategory('accessory',this)">Accessories</button>
+<button onclick="setCategory('gaming',this)">Gaming</button>
+</div>
+
+<div class="grid" id="productGrid">
+
+<div class="card" data-category="mobile"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600" alt="iPhone"><div class="card-content"><h3>Apple iPhone</h3><p>Explore the latest iPhone collection.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="mobile"><img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600" alt="Samsung"><div class="card-content"><h3>Samsung Galaxy</h3><p>Discover Galaxy smartphones.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="mobile"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600" alt="OnePlus"><div class="card-content"><h3>OnePlus Phones</h3><p>Powerful and stylish smartphones.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="mobile"><img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=600" alt="Smartphone"><div class="card-content"><h3>Vivo & Oppo</h3><p>Explore stylish smartphone options.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="mobile"><img src="https://images.unsplash.com/photo-1598327105854-c8674faddf3e?w=600" alt="Xiaomi"><div class="card-content"><h3>Redmi & Xiaomi</h3><p>Explore Xiaomi devices.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="mobile"><img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=600" alt="Motorola"><div class="card-content"><h3>Motorola</h3><p>Discover Motorola smartphones.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="laptop"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600" alt="Laptop"><div class="card-content"><h3>Laptops</h3><p>Explore laptops for work and study.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="laptop"><img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600" alt="Laptop computer"><div class="card-content"><h3>Premium Laptops</h3><p>Powerful computing devices.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="tablet"><img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600" alt="Tablet"><div class="card-content"><h3>Tablets & iPads</h3><p>Smart devices for entertainment.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="watch"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Smartwatch"><div class="card-content"><h3>Smart Watches</h3><p>Smart wearable technology.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="watch"><img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=600" alt="Digital watch"><div class="card-content"><h3>Fitness Bands</h3><p>Wearable fitness gadgets.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="audio"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Headphones"><div class="card-content"><h3>Headphones</h3><p>Enjoy quality sound.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="audio"><img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=600" alt="Earbuds"><div class="card-content"><h3>TWS Earbuds</h3><p>Wireless audio experience.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="audio"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600" alt="Speaker"><div class="card-content"><h3>Bluetooth Speakers</h3><p>Portable sound systems.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="accessory"><img src="https://images.unsplash.com/photo-1609592806596-b43bada0f5f5?w=600" alt="Phone accessories"><div class="card-content"><h3>Mobile Covers</h3><p>Stylish protection for phones.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="accessory"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600" alt="Phone charger"><div class="card-content"><h3>Chargers & Cables</h3><p>Charging essentials and cables.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="accessory"><img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600" alt="Power bank"><div class="card-content"><h3>Power Banks</h3><p>Portable charging solutions.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="accessory"><img src="https://images.unsplash.com/photo-1625895197185-efcec01cffe0?w=600" alt="Mobile accessories"><div class="card-content"><h3>Tempered Glass</h3><p>Screen protection accessories.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="gaming"><img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600" alt="Gaming setup"><div class="card-content"><h3>Gaming Gadgets</h3><p>Gaming accessories and devices.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+<div class="card" data-category="gaming"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=600" alt="Gaming controller"><div class="card-content"><h3>Gaming Controllers</h3><p>Gaming equipment and controllers.</p><a class="enquire" href="#contact">Enquire Now</a></div></div>
+
+</div>
+<p class="empty" id="empty">No matching products found.</p>
+</section>
+
+<section class="offer">
+<h2>Upgrade Your Digital Lifestyle</h2>
+<p>Discover the latest technology, useful accessories and exciting gadgets.</p>
+</section>
+
+<section id="services">
+<div class="heading">
+<h2>Our Services</h2>
+<p>Helpful services for your devices</p>
+</div>
+<div class="services">
+<div class="service"><h2>📱</h2><h3>Mobile Enquiry</h3><p>Ask about available smartphone models.</p></div>
+<div class="service"><h2>🔧</h2><h3>Repair Enquiry</h3><p>Ask about mobile repair services.</p></div>
+<div class="service"><h2>🎧</h2><h3>Accessories</h3><p>Find accessories for your devices.</p></div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2>Visit The Mobile Gallery</h2>
+<p>📍 Sector 40, Gurugram, Haryana</p>
+<p>Contact the store for product availability and prices.</p>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Mobile+Gallery+Sector+40+Gurugram">Find Store on Map</a>
+</section>
+
+<footer>
+<p>© 2026 The Mobile Gallery. All Rights Reserved.</p>
+<p>Premium Electronics Store Website Demo</p>
+</footer>
+
+<script>
+let category='all';
+function setCategory(value,button){
+category=value;
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+filterProducts();
+}
+function filterProducts(){
+let query=document.getElementById('search').value.toLowerCase();
+let cards=document.querySelectorAll('.card');
+let count=0;
+cards.forEach(card=>{
+let matchCategory=category==='all'||card.dataset.category===category;
+let matchText=card.innerText.toLowerCase().includes(query);
+card.style.display=matchCategory&&matchText?'block':'none';
+if(matchCategory&&matchText)count++;
+});
+document.getElementById('empty').style.display=count?'none':'block';
+}
+</script>
+</body>
+</html>
